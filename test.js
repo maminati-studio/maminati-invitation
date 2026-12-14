@@ -1,0 +1,17 @@
+const assert = require("node:assert/strict");
+const data = require("./event");
+const { guestName, countdown, calendar } = require("./invitation");
+assert.equal(guestName("#to=Dua%20Tamu"), "Dua Tamu");
+assert.equal(guestName("#to=+"), "Tamu Undangan");
+assert.equal(guestName("#to=" + "a".repeat(80)).length, 70);
+const first = Date.parse(data.sessions[0].start);
+assert.match(countdown(data.sessions, first - 60000), /1 menit/);
+assert.match(countdown(data.sessions, first), /sedang berlangsung/);
+assert.match(countdown(data.sessions, Date.parse(data.sessions.at(-1).end)), /Terima kasih/);
+const fixture = {couple:["A","B"], sessions:[{name:"Ceremony",place:"Hall, A; B\n" + "🌿".repeat(50), start:"2028-10-14T08:00:00+08:00", end:"2028-10-14T10:00:00+08:00"}]};
+const ics = calendar(fixture);
+assert.ok(ics.includes("DTSTART:20281014T000000Z"));
+assert.ok(ics.includes("LOCATION:Hall\\, A\\; B\\n"));
+assert.ok(ics.split("\r\n").every(s => Buffer.byteLength(s) <= 75));
+assert.equal(calendar(data).match(/BEGIN:VEVENT/g).length, data.sessions.length);
+console.log("PASS · Guest names, countdown and calendar export");

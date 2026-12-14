@@ -1,0 +1,41 @@
+/* Adaptasi tema Surat Cinta dari koleksi undangan Maminati. */
+:root {
+  --paper: #faf3e1; --red: #a33930; --blue: #214875; --green: #143e39;
+  --air: repeating-linear-gradient(135deg,var(--red) 0 12px,var(--paper) 12px 24px,var(--blue) 24px 36px,var(--paper) 36px 48px);
+  color: var(--paper); background: var(--green); font-family: Georgia, serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: radial-gradient(ellipse at 50% 32%,#27564c,transparent 75%); }
+main { max-width: 630px; padding: clamp(24px,5vh,64px) 20px 24px; margin: auto; min-height: 100svh; text-align: center; }
+h1,h2,h3,p { margin: 0 }
+h1 { font: italic 400 clamp(36px,9vw,69px)/1.16 Georgia,serif; margin: 10px auto; overflow-wrap:anywhere }
+#day { font-size: 18px; color: #f0d6ac }
+.label,footer { font: 600 11px/1.6 'Courier New',monospace; letter-spacing: .19em; text-transform: uppercase }
+footer { font-size: 10px; margin-top: 36px; color:#c2d6cb }
+.env { position:relative; width:min(90%,400px); aspect-ratio:1.68; margin:36px auto; filter:drop-shadow(0 16px 14px #041e1e85); transform:rotate(-3deg) }
+.env div { position:absolute }
+.bk { inset:0; background:var(--air); border-radius:6px }
+.lt { inset:9px; background:#ecdec4 }
+.ft { inset:9px; background:linear-gradient(180deg,#f3ead6,#e6d9bd); clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%) }
+.fl { inset:9px 9px 40%; background:linear-gradient(180deg,#fff9ed,#dfcda8); clip-path:polygon(0 0,100% 0,50% 100%) }
+.seal { left:50%; top:53%; transform:translate(-50%,-50%); width:64px; height:64px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#c95543,var(--red) 55%,#80271c); color:#fff0cf; font:italic 22px/64px Georgia,serif; box-shadow:0 5px 12px #59261c66,inset 0 0 0 5px #601e1940 }
+.guest { font-size:clamp(23px,5vw,32px); font-weight:400; margin:6px 0 22px; overflow-wrap:anywhere }
+button,a,select,textarea { font: 16px/1.4 system-ui,sans-serif; padding:12px 20px; border:0; border-radius:5px }
+button,a { display:inline-block; font-weight:600; background:var(--paper); color:var(--green); cursor:pointer; text-decoration:none }
+button:hover,a:hover { background:#f2d69d }
+:focus-visible { outline:3px solid #efa944; outline-offset:4px }
+.sheet { text-align:left; margin:40px 0 32px; color:#283847; background:linear-gradient(90deg,transparent 22px,#c8412f55 22px 23px,transparent 23px),repeating-linear-gradient(transparent 0 29px,#2b4c7e22 29px 30px),var(--paper); padding:35px 28px 30px 40px; box-shadow:0 14px 24px #101d1b55; font:18px/30px Georgia,serif }
+.sheet .guest { color:var(--blue); margin:12px 0 20px }
+.sheet i { font-size:24px; color:var(--blue) }
+#message { margin-bottom:30px }
+.stamp { float:right; margin:0 0 10px 12px; border:2px solid; border-radius:50%; padding:9px 14px; transform:rotate(12deg); text-align:center; color:var(--red); font:600 12px/16px monospace }
+.schedule h2 { font:italic 32px Georgia,serif }
+#events section { border-bottom:1px solid #ffffff40; padding:22px 0; font:15px/1.75 system-ui,sans-serif }
+h3 { font:normal 23px Georgia,serif; color:#f0d6ac; margin-bottom:5px }
+#timer { margin:20px 0; line-height:1.6 }
+details { margin:30px auto; text-align:left; padding:18px; border:1px solid #ffffff55; font:16px/1.6 system-ui,sans-serif }
+summary { cursor:pointer; font:22px Georgia,serif }
+details p,label { display:block; margin:14px 0 5px }
+select,textarea { display:block; background:var(--paper); color:var(--green); width:100%; margin:0 0 16px }
+#close { background:transparent; color:var(--paper); text-decoration:underline }
+@media (max-height:720px) { .env { max-width:290px; margin:22px auto } }

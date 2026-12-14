@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153c38">
+  <meta name="robots" content="noindex">
+  <title>Surat undangan</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="event.js"></script>
+  <script defer src="invitation.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">Undangan pernikahan</p>
+      <h1 id="couple"></h1>
+      <p id="day"></p>
+    </header>
+    <noscript>Aktifkan JavaScript untuk menampilkan surat.</noscript>
+    <section id="cover" aria-label="Sampul surat">
+      <div class="env" aria-hidden="true">
+        <div class="bk"></div><div class="lt"></div><div class="ft"></div><div class="fl"></div>
+        <div class="seal" id="seal"></div>
+      </div>
+      <p class="label">Kepada Yth.</p>
+      <p class="guest"></p>
+      <button id="open" aria-expanded="false" aria-controls="letter">Buka undangan ↓</button>
+    </section>
+    <article id="letter" hidden>
+      <div class="sheet">
+        <div class="stamp" aria-hidden="true">POS<br>♥<br><span id="year"></span></div>
+        <p class="label">Surat untuk</p>
+        <h2 class="guest" tabindex="-1"></h2>
+        <p id="message"></p>
+        <p>Salam hangat,<br><i id="signature"></i></p>
+      </div>
+      <section class="schedule">
+        <h2>Agenda pernikahan</h2>
+        <div id="events"></div>
+        <p id="timer"></p>
+        <a download="undangan.ics" id="calendar">Simpan ke kalender ↓</a>
+      </section>
+      <details>
+        <summary>Tulis balasan</summary>
+        <p>Salin teks ini dan kirim sendiri kepada pengundang. Situs ini tidak mengirim atau menyimpan balasan.</p>
+        <label for="answer">Kehadiran</label>
+        <select id="answer"><option>Saya akan hadir</option><option>Saya belum bisa hadir</option></select>
+        <label for="reply">Pesan</label>
+        <textarea id="reply" rows="4"></textarea>
+        <button id="copy">Salin pesan</button>
+        <p id="status" role="status"></p>
+      </details>
+      <button id="close">Tutup surat ↑</button>
+    </article>
+    <footer>MAMINATI STUDIO &nbsp; / &nbsp; SERI SURAT</footer>
+  </main>
+</body>
+</html>
