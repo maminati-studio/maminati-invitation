@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4A1215">
+<title>Daftar Tamu · Adit & Nadia (contoh)</title>
+<style>
+:root{--ivory:#FBF7F1;--blush:#F4E9E2;--marun:#7A1F23;--marun-d:#4A1215;--emas:#C9A24E;--ink:#3A2A24;--muted:#8C786C;--hijau:#3F8F5A;--wa:#1FA855}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:90px}
+header{background:linear-gradient(135deg,var(--marun-d),var(--marun));color:#fff;padding:22px 16px 18px}
+header h1{font:600 21px/1.2 Georgia,serif;letter-spacing:.01em}
+header p{font-size:13px;color:#EAD7C9;margin-top:4px}
+.prog{margin-top:12px;height:8px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F3DFA6,var(--emas));transition:width .3s}
+.cnt{font-size:12.5px;margin-top:6px;color:#F3DFA6}
+.wrap{max-width:680px;margin:0 auto;padding:0 12px}
+.panel{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 4px 14px rgba(74,18,21,.07)}
+.panel summary{cursor:pointer;font-weight:600;color:var(--marun)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+label.l{font-size:12.5px;color:var(--muted);display:block;margin-top:10px}
+select,input[type=text],input[type=search],textarea{font:inherit;font-size:15px;border:1px solid #E6D6C8;border-radius:10px;padding:9px 10px;background:var(--ivory);color:var(--ink);width:100%}
+textarea{min-height:200px;font-size:13.5px;line-height:1.45}
+.btn{border:0;border-radius:999px;padding:8px 14px;font:600 13px system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+.btn.m{background:var(--marun);color:#fff}.btn.g{background:var(--blush);color:var(--marun)}.btn.wa{background:var(--wa);color:#fff}
+.btn:active{transform:scale(.96)}
+.sticky{position:sticky;top:0;z-index:5;background:var(--ivory);padding:10px 0 6px}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.filters button{border:1px solid #E6D6C8;background:#fff;color:var(--muted);border-radius:999px;padding:5px 12px;font-size:12.5px;white-space:nowrap;cursor:pointer}
+.filters button.on{background:var(--marun);color:#fff;border-color:var(--marun)}
+h2{font:600 16px Georgia,serif;color:var(--marun);margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font:400 12px system-ui,sans-serif;color:var(--muted)}
+.g{display:grid;gap:8px}
+.t{background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(74,18,21,.06);border-left:4px solid transparent}
+.t.done{border-left-color:var(--hijau);background:#F6FBF7}
+.t .top{display:flex;align-items:center;gap:10px}
+.t .nm{flex:1;min-width:0}
+.t .nm b{display:block;font-size:15px}
+.t .nm input{margin-top:4px;padding:5px 8px;font-size:13px;background:var(--ivory)}
+.t .nm small{font-size:11px;color:var(--muted)}
+.ck{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--muted);gap:2px;cursor:pointer;user-select:none}
+.ck input{width:22px;height:22px;accent-color:var(--hijau)}
+.t .lk{font-size:11.5px;color:var(--muted);word-break:break-all;margin-top:6px}
+.t .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.fab{position:fixed;right:14px;bottom:16px;z-index:8;box-shadow:0 8px 20px rgba(74,18,21,.35);width:56px;height:56px;padding:0;justify-content:center;font-size:28px;font-weight:400;border-radius:50%}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:var(--marun-d);color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.empty{color:var(--muted);text-align:center;padding:20px;font-style:italic}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Daftar Tamu Undangan</h1>
+  <p>Pernikahan Adit &amp; Nadia · Sabtu, 12 Juni 2027 (contoh fiktif)</p>
+  <div class="prog"><i id="bar"></i></div>
+  <div class="cnt" id="cnt">0 dari 0 sudah dikirimi</div>
+</div></header>
+
+<div class="wrap">
+  <details class="panel" id="setPanel">
+    <summary>⚙️ Pengaturan link &amp; pesan</summary>
+    <label class="l" for="ver">Versi undangan yang dikirim</label>
+    <select id="ver">
+      <option value="polos.html">Tema Polos</option>
+      <option value="kraton.html">Tema Kraton</option>
+      <option value="samawa.html">Tema Samawa</option>
+      <option value="surat.html">Tema Surat</option>
+    </select>
+    <label class="l" for="suf">Tambahan di belakang setiap nama (kosongkan bila tidak perlu)</label>
+    <input type="text" id="suf">
+    <label class="l" for="tpl">Teks pesan WhatsApp. <b>{nama}</b> dan <b>{link}</b> otomatis diganti.</label>
+    <textarea id="tpl"></textarea>
+    <div class="row2"><button class="btn g" id="resetTpl" type="button">Kembalikan teks awal</button></div>
+  </details>
+
+  <div class="panel" id="addPanel">
+    <p style="font-weight:600;color:var(--marun)">➕ Tambah tamu yang kelupaan</p>
+    <label class="l" for="addSel">Masuk ke kelompok</label>
+    <select id="addSel"></select>
+    <input type="text" id="addG" placeholder="Nama kelompok baru, mis. Keluarga" style="display:none;margin-top:8px">
+    <label class="l" for="addN">Nama tamu (bisa lebih dari satu, satu nama per baris)</label>
+    <textarea id="addN" style="min-height:84px" placeholder="Budi&#10;Rina"></textarea>
+    <div class="row2"><button class="btn m" id="addBtn" type="button">＋ Tambahkan</button></div>
+  </div>
+
+  <div class="sticky">
+    <input type="search" id="q" placeholder="Cari nama…">
+    <div class="filters" id="filters"></div>
+  </div>
+  <div id="list"></div>
+  <p class="note">Tanda "Terkirim" dan perubahan nama tersimpan di HP/browser ini saja. Tombol <b>Kirim WA</b> membuka WhatsApp dengan pesan yang sudah terisi, lalu Anda tinggal memilih kontak penerima.</p>
+</div>
+<button class="btn m fab" id="fab" type="button" aria-label="Tambah tamu" title="Tambah tamu">＋</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Alamat folder undangan. Ganti dengan alamat situs Anda, misalnya "https://contoh.com/adit-nadia/". */
+const BASE=new URL("../tema/",location.href).href;
+const DATA=[
+ ["Keluarga",["Bapak Ahmad Fauzi","Ibu Sri Wahyuni","Om Joko"]],
+ ["Teman Kuliah",["Rina","Budi Santoso","Dewi Lestari"]],
+ ["Rekan Kerja",["Pak Hendra","Bu Maya"]]
+];
+const TPL_DEFAULT=`Assalamu’alaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth.
+*{nama}*
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Saudara/i untuk hadir di acara pernikahan kami:
+
+*Adit & Nadia*
+Sabtu, 12 Juni 2027
+
+Info lengkap acara, lokasi, dan konfirmasi kehadiran bisa dibuka di link berikut:
+{link}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu’alaikum Warahmatullahi Wabarakatuh
+
+Kami yang berbahagia,
+Adit & Nadia`;
+
+/* ---------- penyimpanan (aman bila tidak tersedia) ---------- */
+const KEY="contoh-tamu-v1";let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){S={}}
+S.done=S.done||{};S.names=S.names||{};S.added=S.added||[];
+if(S.extra){S.extra.forEach(([g,ns])=>ns.forEach(n=>S.added.push({id:"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),g,raw:n})));delete S.extra;}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- rapikan nama ---------- */
+const title=s=>s.replace(/\S+/g,w=>/^[A-Z]{2,}$/.test(w)&&w.length<=3?w[0]+w.slice(1).toLowerCase():w[0].toUpperCase()+w.slice(1));
+const clean=s=>title(s.trim().replace(/\.+$/,"").replace(/\s+/g," "));
+const nameForLink=label=>label.replace(/\s+(aquarium|ap\s*2|\d)$/i,"").trim();
+
+let guests=[];
+function build(){
+  guests=[];
+  DATA.forEach(([g,names])=>names.forEach((raw,i)=>{const label=clean(raw);if(!label)return;
+    const id=g+"|"+label+"|"+i;guests.push({id,g,label,name:S.names[id]??nameForLink(label)});}));
+  S.added.forEach(a=>{const label=clean(a.raw);if(!label)return;guests.push({id:a.id,g:a.g,label,added:true,name:S.names[a.id]??nameForLink(label)});});
+  const sel=document.getElementById("addSel"),cur=sel.value;sel.textContent="";
+  [...new Set(guests.map(t=>t.g))].forEach(g=>{const o=document.createElement("option");o.value=o.textContent=g;sel.appendChild(o);});
+  const o=document.createElement("option");o.value="__baru";o.textContent="➕ Kelompok baru…";sel.appendChild(o);
+  if(cur)sel.value=cur;
+}
+const ver=document.getElementById("ver"),tpl=document.getElementById("tpl"),suf=document.getElementById("suf");
+ver.value=S.ver||"polos.html";if(!ver.value)ver.value="polos.html";tpl.value=S.tpl||TPL_DEFAULT;suf.value=S.suf??"dan Pasangan";
+const full=n=>{const x=suf.value.trim();return x&&!n.toLowerCase().includes(x.toLowerCase())?n+" "+x:n;};
+const linkOf=n=>BASE+ver.value+"?to="+encodeURIComponent(full(n)).replace(/%20/g,"+");
+const msgOf=t=>tpl.value.split("{nama}").join(full(t.name)).split("{link}").join(linkOf(t.name));
+
+let filter="Semua";
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const groups=[...new Set(guests.map(t=>t.g))];
+  const F=document.getElementById("filters");F.textContent="";
+  ["Semua","Belum dikirim",...groups].forEach(name=>{const b=document.createElement("button");b.type="button";b.textContent=name;b.className=name===filter?"on":"";b.onclick=()=>{filter=name;render();};F.appendChild(b);});
+  const L=document.getElementById("list");L.textContent="";let shown=0;
+  groups.forEach(g=>{
+    const items=guests.filter(t=>t.g===g&&(filter==="Semua"||filter===g||(filter==="Belum dikirim"&&!S.done[t.id]))&&(!q||t.label.toLowerCase().includes(q)||t.name.toLowerCase().includes(q)));
+    if(!items.length)return;shown+=items.length;
+    const doneN=guests.filter(t=>t.g===g&&S.done[t.id]).length,totN=guests.filter(t=>t.g===g).length;
+    const h=document.createElement("h2");h.innerHTML=`<span></span><small>${doneN}/${totN} terkirim</small>`;h.firstChild.textContent=g;L.appendChild(h);
+    const box=document.createElement("div");box.className="g";
+    items.forEach(t=>{const d=document.createElement("div");d.className="t"+(S.done[t.id]?" done":"");
+      d.innerHTML=`<div class="top"><div class="nm"><b></b><small>Nama (otomatis ditambah “dan Pasangan”):</small><input type="text"></div><label class="ck"><input type="checkbox">Terkirim</label></div><div class="lk"></div><div class="acts"><a class="btn wa" target="_blank" rel="noopener">Kirim WA</a><button class="btn g cm" type="button">Salin pesan</button><button class="btn g cl" type="button">Salin link</button></div>`;
+      if(t.added){const x=document.createElement("button");x.type="button";x.className="btn g";x.textContent="Hapus";x.style.color="#C0443C";x.onclick=()=>{if(x.dataset.k){S.added=S.added.filter(a=>a.id!==t.id);delete S.done[t.id];delete S.names[t.id];save();build();render();toast(t.label+" dihapus");}else{x.dataset.k=1;x.textContent="Yakin hapus?";setTimeout(()=>{x.dataset.k="";x.textContent="Hapus";},3000);}};d.querySelector(".acts").appendChild(x);const tag=document.createElement("small");tag.textContent=" · tambahan";tag.style.color="var(--emas)";d.querySelector("b").after(tag);}
+      d.querySelector("b").textContent=t.label;
+      const inp=d.querySelector(".nm input"),lk=d.querySelector(".lk"),wa=d.querySelector(".wa"),ck=d.querySelector(".ck input");
+      const upd=()=>{lk.textContent=linkOf(t.name);wa.href="https://wa.me/?text="+encodeURIComponent(msgOf(t));};
+      inp.value=t.name;upd();
+      inp.oninput=()=>{t.name=inp.value.trim()||t.label;S.names[t.id]=t.name;save();upd();};
+      ck.checked=!!S.done[t.id];
+      const mark=v=>{if(v)S.done[t.id]=1;else delete S.done[t.id];save();d.classList.toggle("done",!!v);ck.checked=!!v;stats();};
+      ck.onchange=()=>mark(ck.checked);
+      wa.addEventListener("click",()=>setTimeout(()=>mark(true),400));
+      d.querySelector(".cm").onclick=()=>copy(msgOf(t),"Pesan untuk "+t.name+" disalin");
+      d.querySelector(".cl").onclick=()=>copy(linkOf(t.name),"Link disalin");
+      box.appendChild(d);});
+    L.appendChild(box);});
+  if(!shown){const p=document.createElement("p");p.className="empty";p.textContent="Tidak ada nama yang cocok.";L.appendChild(p);}
+  stats();
+}
+function stats(){const n=guests.filter(t=>S.done[t.id]).length,all=guests.length;document.getElementById("cnt").textContent=`${n} dari ${all} tamu sudah dikirimi`;document.getElementById("bar").style.width=(all?n/all*100:0)+"%";}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800);}
+function copy(text,m){const ok=()=>toast(m);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok).catch(fb);else fb();
+  function fb(){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){toast("Gagal menyalin, tahan lama teksnya untuk menyalin")}ta.remove();}}
+document.getElementById("q").oninput=render;
+ver.onchange=()=>{S.ver=ver.value;save();render();};
+suf.oninput=()=>{S.suf=suf.value;save();clearTimeout(suf._h);suf._h=setTimeout(render,400);};
+tpl.oninput=()=>{S.tpl=tpl.value;save();clearTimeout(tpl._h);tpl._h=setTimeout(render,400);};
+document.getElementById("resetTpl").onclick=()=>{tpl.value=TPL_DEFAULT;delete S.tpl;save();render();toast("Teks pesan dikembalikan");};
+const addSel=document.getElementById("addSel"),addG=document.getElementById("addG");
+addSel.onchange=()=>{addG.style.display=addSel.value==="__baru"?"block":"none";if(addSel.value==="__baru")addG.focus();};
+document.getElementById("addBtn").onclick=()=>{let g=addSel.value==="__baru"?(addG.value.trim()||"Tambahan"):addSel.value;
+  const names=document.getElementById("addN").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  if(!names.length){toast("Tulis minimal satu nama");return;}
+  names.forEach(n=>S.added.push({id:"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),g,raw:n}));save();
+  document.getElementById("addN").value="";addG.value="";addG.style.display="none";filter="Semua";document.getElementById("q").value="";build();addSel.value=g;render();
+  toast(names.length+" nama ditambahkan ke "+g);};
+document.getElementById("fab").onclick=()=>{document.getElementById("addPanel").scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>document.getElementById("addN").focus(),500);};
+build();render();
+</script>
+</body>
+</html>
