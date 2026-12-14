@@ -9,3 +9,9 @@ bin/
 obj/
 node_modules/
 private/
+*.local
+# daftar tamu, data pasangan, dan foto asli jangan di-commit
+data-pribadi/
+*.csv
+*.xlsx
+dist/
